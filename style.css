@@ -1,0 +1,557 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #fef7f0 0%, #f0e2d4 100%);
+  font-family: "Inter", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+.bg-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 30% 40%,
+    rgba(220, 180, 140, 0.2) 0%,
+    rgba(245, 240, 235, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: slowMove 18s ease-in-out infinite;
+}
+
+@keyframes slowMove {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(3%, 2%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.6;
+  }
+}
+
+/* Particle animation lebih smooth */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  font-size: 14px;
+  color: #e6cfb5;
+  animation: floatParticle 14s linear infinite;
+  filter: blur(0.3px);
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+/* Card dengan efek glassmorphism ringan */
+.envelope-card {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 40px;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(230, 200, 170, 0.2);
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  cursor: pointer;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(2px);
+}
+
+.envelope-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 32px 56px -16px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(200, 160, 120, 0.3);
+}
+
+/* Cover dengan efek shine */
+.envelope-cover {
+  background: linear-gradient(135deg, #fffbf7, #fef7f0);
+  padding: 48px 32px 40px;
+  text-align: center;
+  border-bottom: 2px solid #f5e8dc;
+  transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.envelope-cover::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 245, 235, 0.4) 50%,
+    transparent 70%
+  );
+  transform: rotate(25deg);
+  animation: shine 8s infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  20%,
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+.opened .envelope-cover {
+  padding: 28px 32px 24px;
+  background: linear-gradient(135deg, #fefaf5, #fdf7f0);
+}
+
+.opened .envelope-cover::before {
+  animation: none;
+  opacity: 0;
+}
+
+/* Seal dengan animasi pulse */
+.seal {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #f5e4d4, #ecd9c4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  animation: softPulse 2s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.opened .seal {
+  opacity: 0;
+  transform: scale(0.5);
+  animation: none;
+}
+
+.seal i {
+  font-size: 26px;
+  color: #c9a77b;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.05));
+}
+
+.to-text {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #c2a07e;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.recipient {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #8b5a3a;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.age-badge {
+  font-size: 13px;
+  color: #c9a77b;
+  background: linear-gradient(135deg, #fef3ea, #faeadc);
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-top: 10px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.from {
+  font-size: 13px;
+  color: #c2a07e;
+  margin-top: 16px;
+}
+
+.from span {
+  color: #9b6e48;
+  font-weight: 600;
+}
+
+.divider {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e5cfbc,
+    #dbbc9b,
+    #e5cfbc,
+    transparent
+  );
+  margin: 22px auto;
+  border-radius: 2px;
+}
+
+.click-hint {
+  font-size: 12px;
+  color: #d6bd9e;
+  letter-spacing: 0.8px;
+  background: rgba(220, 190, 155, 0.1);
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+}
+
+/* Message container dengan scroll lebih smooth */
+.message-container {
+  max-height: 0;
+  opacity: 0;
+  overflow-y: auto;
+  transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  background: #ffffff;
+  flex: 1;
+}
+
+.opened .message-container {
+  max-height: 70vh;
+  opacity: 1;
+  padding: 0 32px 40px 32px;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar lebih cantik */
+.message-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.message-container::-webkit-scrollbar-track {
+  background: #f7efe8;
+  border-radius: 10px;
+}
+
+.message-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dbbc9b, #c9a77b);
+  border-radius: 10px;
+}
+
+.message-container::-webkit-scrollbar-thumb:hover {
+  background: #b8865a;
+}
+
+.message-content {
+  transform: translateY(20px);
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+    opacity 0.5s ease 0.1s;
+  opacity: 0;
+}
+
+.opened .message-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.greeting {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #8b5a3a;
+  margin-bottom: 28px;
+  letter-spacing: -0.3px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+}
+
+.greeting::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #e5cfbc, #dbbc9b);
+  border-radius: 2px;
+}
+
+.message-text {
+  color: #5e4a38;
+  line-height: 1.75;
+  font-size: 14.5px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Gift note dengan efek hover */
+.gift-note {
+  background: linear-gradient(135deg, #fefaf5, #fdf5ed);
+  border-radius: 24px;
+  padding: 20px 22px;
+  margin: 28px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px solid #f5e5d5;
+  transition: all 0.3s ease;
+}
+
+.gift-note:hover {
+  transform: translateX(4px);
+  border-color: #e5cfbc;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.gift-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #fcf3ea, #f9eade);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.gift-note:hover .gift-icon {
+  transform: scale(1.05) rotate(5deg);
+}
+
+.gift-icon i {
+  font-size: 20px;
+  color: #d4a77a;
+}
+
+.gift-text {
+  font-size: 13.5px;
+  color: #6e543e;
+  line-height: 1.55;
+  font-weight: 450;
+}
+
+.gift-text .late-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #c2a07e;
+  font-style: italic;
+}
+
+/* Support note dengan animasi */
+.support-note {
+  background: linear-gradient(135deg, #fef7f0, #fdf1e8);
+  border-radius: 24px;
+  padding: 18px 22px;
+  margin: 24px 0;
+  text-align: center;
+  border: 1px solid #f5e5d5;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.support-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(220, 180, 140, 0.1),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.support-note:hover::before {
+  left: 100%;
+}
+
+.support-note i {
+  color: #d4a77a;
+  margin-right: 8px;
+}
+
+.support-note p {
+  font-size: 13.5px;
+  color: #6e543e;
+  line-height: 1.55;
+}
+
+.signature-block {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 2px dashed #f0e2d4;
+  text-align: right;
+  font-size: 13px;
+  color: #c2a07e;
+  font-style: italic;
+  transition: all 0.3s ease;
+}
+
+.signature-name {
+  font-weight: 600;
+  color: #9b6e48;
+  font-style: normal;
+  font-size: 14px;
+}
+
+/* Tombol tutup dengan efek */
+.close-btn {
+  background: linear-gradient(135deg, #fff, #fefaf5);
+  border: 1.5px solid #e5cfbc;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  color: #9b6e48;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  margin-top: 32px;
+  margin-bottom: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.close-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(220, 180, 140, 0.2);
+  transition:
+    width 0.5s,
+    height 0.5s;
+  transform: translate(-50%, -50%);
+}
+
+.close-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.close-btn:hover {
+  background: linear-gradient(135deg, #fef7f0, #fef1e8);
+  border-color: #dbbc9b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 11px;
+  color: #cfbeab;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  body {
+    padding: 16px;
+  }
+  .container {
+    max-width: 100%;
+  }
+  .envelope-cover {
+    padding: 36px 24px 28px;
+  }
+  .opened .message-container {
+    padding: 0 24px 32px 24px;
+  }
+  .recipient {
+    font-size: 24px;
+  }
+  .greeting {
+    font-size: 22px;
+  }
+  .message-text {
+    font-size: 13.5px;
+  }
+}
